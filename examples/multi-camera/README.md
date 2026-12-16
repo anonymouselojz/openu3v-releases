@@ -49,7 +49,9 @@ python examples/multi_burst_capture.py --all --trigger software --rate 20 --coun
 
 With an external trigger, start the pulse source only after the script prints
 `all N cameras armed`; pulses sent before that line are not counted. Send
-exactly `--count` pulses. Add `--save` to keep the raw frames and `--outdir DIR`
+exactly `--count` pulses. With `--trigger software`, a trigger is sent only after
+the previous frame has arrived, so the report shows the rate actually reached
+if the camera cannot keep up with `--rate`. Add `--save` to keep the raw frames and `--outdir DIR`
 to choose where the report is written.
 
 ```
@@ -77,14 +79,15 @@ powershell -ExecutionPolicy Bypass -File sdk_multi_burst.ps1 -All -Trigger off -
 
 # External trigger on line 1: 200 pulses, 1280x432, 10 ms exposure
 powershell -ExecutionPolicy Bypass -File sdk_multi_burst.ps1 -Serials SERIAL1,SERIAL2,SERIAL3,SERIAL4 `
-    -Trigger line1 -Count 200 -Width 1280 -Height 432 -ExposureUs 10000
+    -Trigger line1 -Count 200 -Width 1280 -Height 432 -ExposureUs 10000 -WaitMaxS 60
 
 # Software trigger at 20 Hz
 powershell -ExecutionPolicy Bypass -File sdk_multi_burst.ps1 -All -Trigger software -Rate 20 -Count 50
 ```
 
 Start the pulse source after the line `all N cameras armed - start the pulse
-source now`. The report is written to `sdk_multi_burst\` (change it with
+source now`. `-WaitMaxS 60` ends the run if no pulse arrives within 60 s;
+without it the script waits until the first pulse (stop it with Ctrl+C). The report is written to `sdk_multi_burst\` (change it with
 `-OutDir`).
 
 ## Reading the report
