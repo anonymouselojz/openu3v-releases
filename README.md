@@ -146,6 +146,7 @@ with u3v_cam.Camera(index=0) as cam:
 - [docs/PYTHON_USAGE.md](docs/PYTHON_USAGE.md): Python package
 - [docs/FRAME_LOSS_TESTING.md](docs/FRAME_LOSS_TESTING.md): frame-loss and throughput tests
 - [docs/WINUSB_DRIVER_INSTALL.md](docs/WINUSB_DRIVER_INSTALL.md): Windows driver installation
+- [examples/multi-camera](examples/multi-camera): multi-camera free-run and trigger test scripts (Python and PowerShell)
 
 ## Processing plugins
 
