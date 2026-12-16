@@ -5,7 +5,6 @@ viewer. It discovers cameras, configures the image and trigger settings, and
 receives frames at full bus speed, on Windows, Linux and macOS.
 
 This repository hosts the openu3v binary packages and user guides.
-Website: [openu3v.dev](https://openu3v.dev)
 
 - Plain C API with a single header (`u3v_sdk.h`) and a Python package
   (`u3v_cam`) on top of the same library
