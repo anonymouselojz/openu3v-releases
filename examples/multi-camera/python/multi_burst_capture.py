@@ -91,7 +91,8 @@ def parse_args() -> argparse.Namespace:
                    help="The pulse source runs all the time (not one burst started after arming); "
                         "compare the cameras over the pulse window they all cover")
     p.add_argument("--rate", type=float, default=20.0,
-                   help="Software-trigger rate in Hz per camera (default: 20)")
+                   help="Software-trigger rate in Hz per camera (default: 20); the real rate "
+                        "is lower if a frame takes longer than one period to arrive")
     p.add_argument("--buffers", type=int, default=64,
                    help="Stream buffers per camera (default: 64)")
     p.add_argument("--timeout-ms", type=int, default=2000,
@@ -201,9 +202,17 @@ def capture_one(slot: int, cam: u3v_cam.Camera, serial: str, args: argparse.Name
         shared.armed.wait()
         t_armed = shared.armed_ns
 
+        next_trigger = time.perf_counter()
         while received < args.count:
             if software:
+                # One trigger per period, on a fixed schedule. A trigger is sent
+                # only after the previous frame has arrived, so when the camera
+                # cannot keep up the rate drops to what it delivers.
+                wait = next_trigger - time.perf_counter()
+                if wait > 0:
+                    time.sleep(wait)
                 cam.software_trigger()
+                next_trigger = max(next_trigger + period, time.perf_counter())
             try:
                 if frames is not None:
                     cam.read_frame_into(frames[received])
@@ -241,8 +250,6 @@ def capture_one(slot: int, cam: u3v_cam.Camera, serial: str, args: argparse.Name
             records.append((received, cam.last_frame_block_id, "ok",
                             (now - t_armed) / 1e6, cam.last_frame_timestamp_ns))
             received += 1
-            if period:
-                time.sleep(period)
 
         if received >= args.count:
             shared.camera_done()
@@ -478,12 +485,15 @@ def report(args: argparse.Namespace, results: list, run_dir: str, run_no: int) -
 
     pp = None
     if total_ok and args.trigger != "off":
-        pp = per_pulse(results, args.count,
-                       1000.0 / args.rate if args.trigger == "software" and args.rate > 0 else None,
+        # Software triggers are paced by the frames that come back, so the
+        # real period can be longer than 1/--rate: measure it like an external one.
+        pp = per_pulse(results, args.count, None,
                        results[0]["exposure_us"] / 1000.0 + 2, args.continuous)
         lines.append("")
         if pp["pulse_period_ms"]:
-            src = "set by this program" if args.trigger == "software" else "from the camera with the most frames"
+            src = "measured on the camera with the most frames"
+            if args.trigger == "software" and args.rate > 0 and pp["pulse_period_ms"] > 1000.0 / args.rate * 1.1:
+                src += f"; slower than the requested {args.rate:g} Hz because each software trigger waits for the previous frame"
             lines.append(f"  pulse period {pp['pulse_period_ms']:.2f} ms "
                          f"({1000 / pp['pulse_period_ms']:.1f} Hz), {src}")
         if args.continuous:

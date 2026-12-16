@@ -25,7 +25,7 @@ param([string]$Serials = "", [switch]$All, [int]$Count = 200, [int]$Width = 1280
       [double]$Rate = 20, [int]$Buffers = 32, [int]$TimeoutMs = 2000, [int]$MaxTimeouts = 3,
       [int]$SettleMs = 1500, [int]$Runs = 1, [string]$OutDir = "sdk_multi_burst",
       [string]$Dll = "$PSScriptRoot\u3v_cam.dll", [string]$Sizes = "", [switch]$Continuous, [int]$WaitMaxS = 0)
-# -WaitMaxS N: give up waiting for the first external pulse after N seconds (0 = wait forever) and stop the
+# -WaitMaxS N: give up waiting for the first external pulse after N seconds (0 = wait forever; stop with Ctrl+C) and stop the
 #   cameras cleanly, so an unattended run never has to be killed mid-stream.
 # -Continuous: the pulse source runs all the time (e.g. gpioset toggling); the per-pulse comparison then uses
 #   the pulse window all cameras cover instead of expecting every camera to start at pulse 0.
@@ -97,13 +97,15 @@ $worker = {
     $sw = $shared.sw
     $swNext = 300.0; $swSent = 0
     while ($true) {
-        if ($swPeriodMs -gt 0 -and $swSent -lt $count) {
-            # Start-Sleep has ~15 ms granularity: sleep coarsely, spin the rest, so the triggers are evenly spaced
+        if ($swPeriodMs -gt 0) {
+            # One trigger per grab, on a fixed schedule: a trigger is sent only after the previous grab
+            # returned (frame or timeout), so a lost trigger is replaced and a camera that cannot keep up
+            # runs at the rate it delivers. Start-Sleep has ~15 ms granularity: sleep coarsely, spin the rest.
             $wait = $swNext - $sw.Elapsed.TotalMilliseconds
             if ($wait -gt 20) { [Threading.Thread]::Sleep([int]($wait - 20)) }
             while ($sw.Elapsed.TotalMilliseconds -lt $swNext) { }
             $null = [U3V]::u3v_camera_send_software_trigger($cam)
-            $swSent++; $swNext += $swPeriodMs
+            $swSent++; $swNext = [Math]::Max($swNext + $swPeriodMs, $sw.Elapsed.TotalMilliseconds)
         }
         $rc = [U3V]::u3v_stream_grab($stream, [ref]$buf)
         $t = $sw.Elapsed.TotalMilliseconds
@@ -177,7 +179,8 @@ function Run-Once([int]$runNo) {
     }
     $pool.Close(); $pool.Dispose(); $barrier.Dispose()
     $hdr = ("{0} camera(s), {1} frames each, trigger {2}, {3}x{4} {5}, exposure {6} us, buffers {7}  (u3v_cam.dll {8})" -f $n, $Count, $Trigger, $Width, $Height, $Format, $ExposureUs, $Buffers, (Get-FileHash (Resolve-Path $Dll).Path -Algorithm MD5).Hash.ToLower().Substring(0, 8))
-    $known = 0.0; if ($Trigger -eq "software") { $known = 1000.0 / $Rate }
+    # software triggers are paced by the frames that come back, so measure the period like an external one
+    $known = 0.0
     return (Write-MultiBurstReport $cams $runNo $runDir $hdr $Count ($Trigger -ne "off") "" $known ($ExposureUs / 1000.0 + 2) ([bool]$Continuous))
 }
 
