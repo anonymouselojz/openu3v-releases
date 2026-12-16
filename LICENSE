@@ -1,0 +1,53 @@
+openu3v Binary License
+Copyright (C) 2026 Joe Zou
+
+1. Scope
+
+   This license applies to the openu3v binary packages published in this
+   repository from version 3.0.3 onward, and to the documentation in this
+   repository. Packages of versions 3.0.0 to 3.0.2 were published under the
+   GNU Lesser General Public License 2.1 or later with the openu3v plugin
+   exception; the license files inside those packages apply to them.
+
+2. Permission
+
+   You may, free of charge:
+
+   a. install and use the packages for any purpose, including commercial
+      use;
+   b. link your own applications, in source or binary form and under any
+      license, to the openu3v library, and distribute the library files
+      (u3v_cam.dll, libu3v_cam.so*, libu3v_cam*.dylib) together with your
+      application;
+   c. copy and redistribute the packages, provided they are not modified
+      and this license and the NOTICE file stay with them;
+   d. write processing plugins against the public plugin interface
+      (u3v_plugin.h) and distribute them under terms of your choice.
+
+3. Examples
+
+   The example programs in the examples/ folder of each package are licensed
+   under the MIT License, as stated in examples/LICENSE, so their code can be
+   copied into your own applications.
+
+4. Third-party components
+
+   The packages include third-party software under its own licenses, listed
+   in NOTICE. Nothing in this license restricts the rights those licenses
+   give you; in particular, you may replace the libusb and Qt runtime
+   libraries with other compatible builds.
+
+5. Name
+
+   "openu3v" is the name of this software. Redistributed packages must not
+   be presented under another name, and modified software must not be
+   presented as openu3v.
+
+6. No warranty
+
+   THE PACKAGES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+   NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE PACKAGES OR THEIR
+   USE.

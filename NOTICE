@@ -1,0 +1,28 @@
+openu3v
+Copyright (C) 2026 Joe Zou
+
+The openu3v packages include third-party software:
+
+  miniz (compiled into the openu3v library)
+    Copyright 2013-2014 RAD Game Tools and Valve Software
+    Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+    MIT License
+
+  libusb (linked dynamically; libusb-1.0.dll in the Windows package)
+    Copyright 2001 Johannes Erdfelt, 2007-2008 Daniel Drake,
+    2012 Pete Batard, 2012-2023 Nathan Hjelm, 2014-2020 Chris Dickens
+    GNU Lesser General Public License v2.1 or later
+    https://libusb.info/ ; source code: https://github.com/libusb/libusb
+
+  Qt 6 (used by the viewer u3v_viewer; linked dynamically)
+    Copyright The Qt Company Ltd. and other contributors
+    GNU Lesser General Public License v3
+    https://www.qt.io/ ; source code: https://download.qt.io/archive/qt/
+    The Windows and macOS packages include the unmodified Qt runtime
+    libraries next to the viewer, so they can be replaced with another
+    compatible Qt build.
+
+USB3 Vision is a trademark of the Association for Advancing Automation (A3).
+GenICam is a trademark of the European Machine Vision Association (EMVA).
+openu3v is an independent project and is not certified by or affiliated
+with either organisation.
