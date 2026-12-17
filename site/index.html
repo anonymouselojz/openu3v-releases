@@ -120,6 +120,7 @@ th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: v
 .two { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; }
 @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+td.size { white-space: nowrap; }
 
 /* code tabs */
 .tabs { display: flex; gap: 4px; margin-bottom: -1px; }
@@ -177,7 +178,7 @@ footer p { margin: 6px 0; max-width: 760px; }
       <a class="opt" href="#features">Features</a>
       <a class="opt" href="#cameras">Cameras</a>
       <a href="#quickstart">Quick start</a>
-      <a class="opt" href="https://github.com/anonymouselojz/openu3v-releases/releases/latest">Download</a>
+      <a class="opt" href="#download">Download</a>
       <a href="#sponsor">Sponsor</a>
       <a href="https://github.com/anonymouselojz/openu3v-releases">GitHub</a>
     </nav>
@@ -194,7 +195,7 @@ footer p { margin: 6px 0; max-width: 760px; }
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           View on GitHub
         </a>
-        <a class="btn" href="https://github.com/anonymouselojz/openu3v-releases/releases/latest">
+        <a class="btn" href="#download">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.69V1.75a.75.75 0 0 1 1.5 0v5.94l1.97-1.97a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06Z"/></svg>
           Download
         </a>
@@ -285,6 +286,27 @@ footer p { margin: 6px 0; max-width: 760px; }
     </div>
   </section>
 
+  <section id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="sub">openu3v 3.0.2. Pick the package for your platform; the Python package bundles all five platforms.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Package</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr><td>Windows x64</td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/openu3v-3.0.2-windows-x64.zip">openu3v-3.0.2-windows-x64.zip</a></td><td class="size">18.1 MB</td></tr>
+            <tr><td>Linux x64</td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/openu3v-3.0.2-linux-x64.tar.gz">openu3v-3.0.2-linux-x64.tar.gz</a></td><td class="size">164 KB</td></tr>
+            <tr><td>Linux arm64<br><small style="color:var(--muted)">Raspberry Pi 5, Jetson</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/openu3v-3.0.2-linux-arm64.tar.gz">openu3v-3.0.2-linux-arm64.tar.gz</a></td><td class="size">161 KB</td></tr>
+            <tr><td>macOS arm64<br><small style="color:var(--muted)">Apple silicon</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/openu3v-3.0.2-macos-arm64.zip">openu3v-3.0.2-macos-arm64.zip</a></td><td class="size">19.9 MB</td></tr>
+            <tr><td>macOS x64<br><small style="color:var(--muted)">Intel</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/openu3v-3.0.2-macos-x64.zip">openu3v-3.0.2-macos-x64.zip</a></td><td class="size">19.9 MB</td></tr>
+            <tr><td>Python<br><small style="color:var(--muted)">all five platforms</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/openu3v-3.0.2-python.zip">openu3v-3.0.2-python.zip</a></td><td class="size">552 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Checksums: <a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a>. Earlier versions: <a href="https://github.com/anonymouselojz/openu3v-releases/releases">all releases</a>.</p>
+    </div>
+  </section>
+
   <section id="quickstart">
     <div class="wrap">
       <h2>Quick start</h2>
@@ -341,7 +363,7 @@ u3v_sdk_shutdown();</code></pre>
       <div class="grid" style="margin-top:32px">
         <div class="card">
           <h3>1 &middot; Download</h3>
-          <p>Pick the <a href="https://github.com/anonymouselojz/openu3v-releases/releases/latest">package</a> for your platform. The Python package bundles all five platforms.</p>
+          <p>Pick the <a href="#download">package</a> for your platform. The Python package bundles all five platforms.</p>
         </div>
         <div class="card">
           <h3>2 &middot; Give access to the camera</h3>
@@ -413,7 +435,7 @@ u3v_sdk_shutdown();</code></pre>
 <footer>
   <div class="wrap">
     <div class="row">
-      <a href="https://github.com/anonymouselojz/openu3v-releases/releases/latest">Downloads</a>
+      <a href="#download">Downloads</a>
       <a href="https://github.com/anonymouselojz/openu3v-releases#documentation">Documentation</a>
       <a href="https://github.com/anonymouselojz/openu3v-releases/issues">Issues</a>
       <a href="https://github.com/anonymouselojz/openu3v-releases/blob/main/LICENSE">License</a>
