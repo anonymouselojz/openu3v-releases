@@ -303,6 +303,27 @@ footer p { margin: 6px 0; max-width: 760px; }
         </table>
       </div>
       <p class="note">Checksums: <a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/v3.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a>. Earlier versions: <a href="https://github.com/anonymouselojz/openu3v-releases/releases">all releases</a>.</p>
+
+      <h3 id="isp-plugins" style="margin-top:40px">Colour cameras: ISP plugins</h3>
+      <p class="sub">Colour cameras deliver a raw Bayer image. The ISP plugins turn it into RGB, with white balance, gamma and a colour correction matrix. They are a separate download; the package for your platform works with openu3v 3.0.2 and later.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Package</th></tr></thead>
+          <tbody>
+            <tr><td>Windows x64</td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/isp-plugins-3.0.2/openu3v-isp-plugins-3.0.2-windows-x64.zip">openu3v-isp-plugins-3.0.2-windows-x64.zip</a></td></tr>
+            <tr><td>Linux x64</td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/isp-plugins-3.0.2/openu3v-isp-plugins-3.0.2-linux-x64.tar.gz">openu3v-isp-plugins-3.0.2-linux-x64.tar.gz</a></td></tr>
+            <tr><td>Linux arm64<br><small style="color:var(--muted)">Raspberry Pi 5, Jetson</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/isp-plugins-3.0.2/openu3v-isp-plugins-3.0.2-linux-arm64.tar.gz">openu3v-isp-plugins-3.0.2-linux-arm64.tar.gz</a></td></tr>
+            <tr><td>macOS arm64<br><small style="color:var(--muted)">Apple silicon</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/isp-plugins-3.0.2/openu3v-isp-plugins-3.0.2-macos-arm64.zip">openu3v-isp-plugins-3.0.2-macos-arm64.zip</a></td></tr>
+            <tr><td>macOS x64<br><small style="color:var(--muted)">Intel</small></td><td><a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/isp-plugins-3.0.2/openu3v-isp-plugins-3.0.2-macos-x64.zip">openu3v-isp-plugins-3.0.2-macos-x64.zip</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="note">
+        <li><strong>Viewer:</strong> copy the <code>plugins</code> folder into the viewer's <code>bin</code> folder (macOS: <code>u3v_viewer.app/Contents/MacOS</code>), or set <code>U3V_PLUGIN_DIR</code> to it. The preview is then in colour, and the parameter panel shows the plugin settings, including one-click white balance.</li>
+        <li><strong>Python:</strong> <code>cam.enable_color("path/to/plugins")</code>, then <code>read_frame()</code> returns RGB; <code>cam.auto_white_balance()</code> for white balance.</li>
+        <li><strong>C:</strong> <code>u3v_pipeline_create</code>, <code>u3v_pipeline_load_dir</code>, <code>u3v_stream_set_pipeline</code>, then <code>u3v_stream_grab_view</code> returns RGB frames.</li>
+      </ul>
+      <p class="note">Full guide: <a href="https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/ISP_PLUGINS.md">ISP plugins</a>. Checksums: <a href="https://github.com/anonymouselojz/openu3v-releases/releases/download/isp-plugins-3.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
     </div>
   </section>
 
@@ -387,7 +408,7 @@ u3v_sdk_shutdown();</code></pre>
         </div>
         <div class="card">
           <h3>Plugins</h3>
-          <p>Plugins that use only the public plugin interface may carry any license, open or closed.</p>
+          <p>Plugins that use only the public plugin interface may carry any license, open or closed. The openu3v ISP plugins are free of charge, including commercial use, under their own binary license (in the package).</p>
         </div>
         <div class="card">
           <h3>Examples</h3>
