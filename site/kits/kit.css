@@ -150,6 +150,8 @@ footer p { margin: 6px 0; max-width: 760px; }
 @media (max-width: 860px) { .kit-hero .wrap { grid-template-columns: 1fr; } }
 .box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 860px) { .box { grid-template-columns: repeat(2, 1fr); } }
+.box.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .box.three { grid-template-columns: repeat(2, 1fr); } }
 .box .card { padding: 0; overflow: hidden; }
 .box img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; display: block; background: #fff; }
 .box .card div { padding: 14px 16px 16px; }
