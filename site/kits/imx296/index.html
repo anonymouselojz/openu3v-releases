@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openu3v IMX296 Kit by InnoMaker</title>
+<meta name="description" content="USB3 Vision camera kit with a Sony IMX296 global shutter sensor, lens, cables and the free openu3v software. Mono or color.">
+<link rel="canonical" href="https://openu3v.dev/kits/imx296/">
+<meta property="og:title" content="openu3v IMX296 Kit by InnoMaker">
+<meta property="og:description" content="Global shutter USB3 Vision camera, lens, cables and free software. Mono or color.">
+<meta property="og:image" content="https://openu3v.dev/kits/imx296/img/camera-front.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="openu3v home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--accent)"/><circle cx="16" cy="16" r="6" fill="none" stroke="var(--accent-ink)" stroke-width="3"/></svg>
+      openu3v
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a class="opt" href="#box">In the box</a>
+      <a href="#start">Get started</a>
+      <a href="#specs">Specs</a>
+      <a class="opt" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero kit-hero">
+    <div class="wrap">
+      <div>
+        <p class="by">by InnoMaker</p>
+        <h1>openu3v <span>IMX296</span> Kit</h1>
+        <p class="lead">A global shutter USB3 Vision camera with its lens and cables, ready to use with the free openu3v software on Windows, Linux and macOS.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.inno-maker.com/product/u3v-imx296-gs/">Mono version</a>
+          <a class="btn primary" href="https://www.inno-maker.com/product/u3v-cam-imx296-c/">Color version</a>
+          <a class="btn" href="#start">Get started</a>
+        </div>
+        <div class="badges" aria-label="Kit facts">
+          <span class="badge">1456 × 1088</span>
+          <span class="badge">60 fps</span>
+          <span class="badge">Global shutter</span>
+          <span class="badge">Hardware trigger</span>
+        </div>
+      </div>
+      <img src="img/camera-front.jpg" width="1000" height="875" alt="IMX296 camera board with its M12 lens">
+    </div>
+  </div>
+
+  <section id="box">
+    <div class="wrap">
+      <h2>In the box</h2>
+      <p class="sub">The camera is a compact board without an enclosure. You add a computer with a USB 3.0 port.</p>
+      <div class="box">
+        <div class="card"><img src="img/camera-side.jpg" alt="Camera from the side"><div><h3>Camera with lens</h3><p>IMX296 mono or color, M12 lens fitted.</p></div></div>
+        <div class="card"><img src="img/usb-cable.jpg" alt="USB 3.0 cable"><div><h3>USB 3.0 cable</h3><p>1 m. Carries data and power.</p></div></div>
+        <div class="card"><img src="img/trigger-cable.jpg" alt="6-pin trigger cable"><div><h3>Trigger cable</h3><p>6-pin Hirose plug to open wires.</p></div></div>
+        <div class="card"><img src="img/cs-mount.jpg" alt="CS lens mount"><div><h3>CS lens mount</h3><p>To use a CS-mount lens instead.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="choose" class="alt">
+    <div class="wrap">
+      <h2>Mono or color?</h2>
+      <p class="sub">Both versions have the same resolution, frame rate and trigger input.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Version</th><th>Choose it for</th><th>Image</th><th>Lens</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mono</strong></td><td>Measurement, tracking, code reading, low light</td><td>8-bit grayscale</td><td>No IR-cut filter, so it also sees near-infrared light</td><td><a href="https://www.inno-maker.com/product/u3v-imx296-gs/">Product page</a></td></tr>
+            <tr><td><strong>Color</strong></td><td>Sorting or inspection by color, live view</td><td>Raw Bayer; the free <a href="/#isp-plugins">ISP plugins</a> convert it to RGB</td><td>With IR-cut filter, for natural colors</td><td><a href="https://www.inno-maker.com/product/u3v-cam-imx296-c/">Product page</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>First image in three steps</h2>
+      <p class="sub">The viewer needs no programming. The same package contains the C library.</p>
+      <ol class="steps">
+        <li><h3>Connect the camera</h3><p>Plug the USB cable into a USB 3.0 port. On Windows, install the WinUSB driver once with Zadig. On Linux, add the udev rule. macOS needs neither. The steps are in the package.</p></li>
+        <li><h3>Open the viewer</h3><p><a href="/#download">Download openu3v</a> for your platform, unpack it and start <code>u3v_viewer</code>. Connect to the camera and start the live view. For the color version, add the <a href="/#isp-plugins">ISP plugins</a>.</p></li>
+        <li><h3>Read frames from your own code</h3><p>With the Python package:</p>
+<div class="codebox"><pre><code><span class="c-k">import</span> u3v_cam
+
+<span class="c-k">with</span> u3v_cam.Camera(index=<span class="c-n">0</span>) <span class="c-k">as</span> cam:
+    cam.exposure_us = <span class="c-n">10000</span>
+    cam.start()
+    frame = cam.read_frame()        <span class="c-c"># numpy array</span>
+    cam.stop()</code></pre></div></li>
+      </ol>
+      <p class="note">Guides: <a href="https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/PYTHON_USAGE.md">Python</a>, <a href="https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/DLL_USAGE.md">C library</a>, <a href="https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/TRIGGER_USAGE.md">external trigger</a>, <a href="https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/ISP_PLUGINS.md">ISP plugins</a>.</p>
+    </div>
+  </section>
+
+  <section id="specs" class="alt">
+    <div class="wrap">
+      <h2>Specifications</h2>
+      <p class="sub">Connector pinout, wiring and dimensions are in the <a href="https://github.com/INNO-MAKER/u3v-cam-imx296/blob/main/docs/U3V-CAM-IMX296-User-Manual.md">camera manual</a>.</p>
+      <div class="two">
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><td>Sensor</td><td>Sony IMX296, global shutter, 1/2.9"</td></tr>
+              <tr><td>Resolution</td><td>1456 × 1088 (1.58 MP), 3.45 µm pixels</td></tr>
+              <tr><td>Frame rate</td><td>60 fps at full resolution, higher with fewer rows</td></tr>
+              <tr><td>Exposure</td><td>29 µs to 15 s</td></tr>
+              <tr><td>Gain</td><td>0 to 48 dB, 0.1 dB steps</td></tr>
+              <tr><td>Trigger</td><td>Software, or opto-isolated input, 5 to 24 V</td></tr>
+              <tr><td>Strobe</td><td>Opto-isolated output, up to 100 mA</td></tr>
+              <tr><td>Interface</td><td>USB 3.0, USB3 Vision and GenICam</td></tr>
+              <tr><td>Power</td><td>From USB, 3.2 W or less</td></tr>
+              <tr><td>Lens</td><td>M12, fitted. Color: with IR-cut filter. Mono: without</td></tr>
+              <tr><td>Lens mount</td><td>M12, or CS with the included mount</td></tr>
+              <tr><td>Temperature</td><td>−10 °C to +65 °C, operating</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="figs"><img src="img/camera-back.jpg" width="900" height="717" alt="Back of the camera with the USB 3.0 and 6-pin trigger connectors"><p class="note">USB 3.0 and 6-pin trigger connectors on the back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="wrap">
+      <h2>Get the kit</h2>
+      <p class="sub">The kit is made and sold by InnoMaker. The openu3v software is a separate, free download.</p>
+      <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn primary" href="https://www.inno-maker.com/product/u3v-imx296-gs/">Mono version</a>
+        <a class="btn primary" href="https://www.inno-maker.com/product/u3v-cam-imx296-c/">Color version</a>
+        <a class="btn" href="/#download">Download the software</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a href="/">openu3v</a>
+      <a href="/#download">Downloads</a>
+      <a href="https://github.com/anonymouselojz/openu3v-releases/issues">Issues</a>
+    </div>
+    <p>USB3 Vision is a trademark of the Association for Advancing Automation (A3). GenICam is a trademark of the European Machine Vision Association (EMVA). openu3v is an independent project and is not certified by or affiliated with either organisation.</p>
+  </div>
+</footer>
+</body>
+</html>
