@@ -64,7 +64,7 @@ header.top {
 .brand svg { width: 26px; height: 26px; }
 nav.links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
 nav.links a { color: var(--muted); white-space: nowrap; }
-@media (max-width: 420px) { nav.links { gap: 14px; font-size: 14px; } }
+@media (max-width: 420px) { nav.links { gap: 14px; font-size: 14px; } nav.links .wide { display: none; } }
 nav.links a:hover { color: var(--text); text-decoration: none; }
 @media (max-width: 720px) { nav.links .opt { display: none; } }
 
@@ -147,6 +147,18 @@ th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: v
 }
 .steps code, p code, td code { background: var(--bg-alt); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; font-size: 13.5px; }
 
+/* kits */
+.kits { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 720px) { .kits { grid-template-columns: 1fr; } }
+.kit { display: block; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--text); }
+.kit:hover { text-decoration: none; border-color: var(--accent); }
+.kit img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #fff; }
+.kit img.whole { object-fit: contain; }
+.kit div { padding: 18px 20px 20px; }
+.kit h3 { margin: 0 0 6px; font-size: 19px; }
+.kit p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.kit .more { color: var(--accent); font-weight: 600; font-size: 15px; }
+
 /* sponsor */
 .sponsor {
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center;
@@ -176,10 +188,11 @@ footer p { margin: 6px 0; max-width: 760px; }
     <nav class="links" aria-label="Sections">
       <a class="opt" href="#features">Features</a>
       <a class="opt" href="#cameras">Cameras</a>
+      <a href="#kits">Kits</a>
       <a href="#quickstart">Quick start</a>
       <a class="opt" href="#download">Download</a>
       <a href="#sponsor">Sponsor</a>
-      <a href="https://github.com/anonymouselojz/openu3v-releases">GitHub</a>
+      <a class="wide" href="https://github.com/anonymouselojz/openu3v-releases">GitHub</a>
     </nav>
   </div>
 </header>
@@ -269,7 +282,6 @@ footer p { margin: 6px 0; max-width: 760px; }
               </tbody>
             </table>
           </div>
-          <p class="note">Starting from scratch? InnoMaker offers two kits: the <a href="/kits/imx296/">openu3v IMX296 Kit</a> with lens and cables, and the <a href="/kits/gmax4002/">openu3v GMAX4002 Kit</a> with cables, for your own C-mount lens.</p>
           <p class="note">Using a camera that is not listed? <a href="https://github.com/anonymouselojz/openu3v-releases/issues">Open an issue</a> with the camera model.</p>
         </div>
         <div class="table-wrap">
@@ -282,6 +294,31 @@ footer p { margin: 6px 0; max-width: 760px; }
             </tbody>
           </table>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kits">
+    <div class="wrap">
+      <h2>Hardware kits</h2>
+      <p class="sub">Need a camera too? InnoMaker makes two kits that work with openu3v. Both come in mono and color.</p>
+      <div class="kits">
+        <a class="kit" href="/kits/imx296/">
+          <img src="/kits/imx296/img/camera-front.jpg" alt="IMX296 camera board with its lens" loading="lazy">
+          <div>
+            <h3>openu3v IMX296 Kit</h3>
+            <p>1456 × 1088 at 60 fps, global shutter. Lens and cables included.</p>
+            <span class="more">See the kit &rarr;</span>
+          </div>
+        </a>
+        <a class="kit" href="/kits/gmax4002/">
+          <img class="whole" src="/kits/gmax4002/img/camera-back.jpg" alt="Back of the camera with its USB and trigger connectors" loading="lazy">
+          <div>
+            <h3>openu3v GMAX4002 Kit</h3>
+            <p>2048 × 1200 at 55 fps, global shutter. C-mount for your own lens, cables included.</p>
+            <span class="more">See the kit &rarr;</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
